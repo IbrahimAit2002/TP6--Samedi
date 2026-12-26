@@ -1,0 +1,551 @@
+{
+  "modele_base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "dtype": "torch.bfloat16",
+  "nb_train": 24,
+  "nb_val": 7,
+  "duree_entrainement_sec": 35.78,
+  "train_loss_finale": 0.1658,
+  "eval_loss_par_epoch": [
+    {
+      "epoch": 1.0,
+      "eval_loss": 0.1135
+    },
+    {
+      "epoch": 2.0,
+      "eval_loss": 0.0569
+    },
+    {
+      "epoch": 3.0,
+      "eval_loss": 0.0399
+    },
+    {
+      "epoch": 4.0,
+      "eval_loss": 0.0535
+    },
+    {
+      "epoch": 5.0,
+      "eval_loss": 0.0533
+    }
+  ],
+  "meilleur_eval_loss": 0.0399,
+  "meilleure_perplexite": 1.04,
+  "metriques": {
+    "base": {
+      "json_valide": 0.2857,
+      "categorie": 0.1429,
+      "priorite": 0.1429,
+      "bloquant": 0.2857,
+      "exact": 0.0
+    },
+    "lora": {
+      "json_valide": 1.0,
+      "categorie": 0.8571,
+      "priorite": 0.7143,
+      "bloquant": 0.7143,
+      "exact": 0.5714
+    },
+    "fusionne": {
+      "json_valide": 1.0,
+      "categorie": 0.8571,
+      "priorite": 0.7143,
+      "bloquant": 0.7143,
+      "exact": 0.5714
+    }
+  },
+  "compteurs": {
+    "base": {
+      "json_valide": 2,
+      "categorie": 1,
+      "priorite": 1,
+      "bloquant": 2,
+      "exact": 0
+    },
+    "lora": {
+      "json_valide": 7,
+      "categorie": 6,
+      "priorite": 5,
+      "bloquant": 5,
+      "exact": 4
+    },
+    "fusionne": {
+      "json_valide": 7,
+      "categorie": 6,
+      "priorite": 5,
+      "bloquant": 5,
+      "exact": 4
+    }
+  },
+  "details_base": [
+    {
+      "tache": "Ajouter la pagination sur la liste des commandes",
+      "attendu": {
+        "categorie": "developpement",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "brut": "```json\n{\n  \"categorie\": \"administratif\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false,\n  \"description\": \"Ajouter la pagination sur la liste des commandes\"\n}\n```",
+      "pred": null,
+      "json_valide": false,
+      "exact": false,
+      "champs": {
+        "categorie": false,
+        "priorite": false,
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "L'application plante au démarrage sur Android 14",
+      "attendu": {
+        "categorie": "bug",
+        "priorite": "haute",
+        "bloquant": true
+      },
+      "brut": "```json\n{\n  \"categorie\": \"administratif\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```",
+      "pred": null,
+      "json_valide": false,
+      "exact": false,
+      "champs": {
+        "categorie": false,
+        "priorite": false,
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "Rédiger le compte rendu de la réunion d'hier",
+      "attendu": {
+        "categorie": "redaction",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "brut": "```json\n{\n  \"categorie\": \"redaction\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}\n```",
+      "pred": null,
+      "json_valide": false,
+      "exact": false,
+      "champs": {
+        "categorie": false,
+        "priorite": false,
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "Comparer les ventes par région sur les douze derniers mois",
+      "attendu": {
+        "categorie": "analyse_donnees",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "brut": "```json\n{\n  \"categorie\": \"analyse_donnees\",\n  \"priorite\": \"haute\",\n  \"bloquant\": false,\n  \"description\": \"Comparer les ventes par région sur les douze derniers mois\"\n}\n```",
+      "pred": null,
+      "json_valide": false,
+      "exact": false,
+      "champs": {
+        "categorie": false,
+        "priorite": false,
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "Déclarer les notes de frais du déplacement à Lyon",
+      "attendu": {
+        "categorie": "administratif",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "brut": "```json\n{\n  \"categorie\": \"administratif\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false,\n  \"description\": \"Déclaration des notes de frais pour le déplacement à Lyon\"\n}\n```",
+      "pred": null,
+      "json_valide": false,
+      "exact": false,
+      "champs": {
+        "categorie": false,
+        "priorite": false,
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "Un client demande un remboursement pour une commande arrivée endommagée",
+      "attendu": {
+        "categorie": "support_client",
+        "priorite": "haute",
+        "bloquant": false
+      },
+      "brut": "{\n  \"categorie\": \"support_client\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false\n}",
+      "pred": {
+        "categorie": "support_client",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "json_valide": true,
+      "exact": false,
+      "champs": {
+        "categorie": true,
+        "priorite": false,
+        "bloquant": true
+      }
+    },
+    {
+      "tache": "Quel est le meilleur restaurant près de la gare ?",
+      "attendu": {
+        "categorie": "autre",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "brut": "{\n  \"categorie\": \"reunion\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false,\n  \"description\": \"Recherche d'un restaurant pour une réunion prochaine à proximité de la gare.\"\n}",
+      "pred": {
+        "categorie": "reunion",
+        "priorite": "basse",
+        "bloquant": false,
+        "description": "Recherche d'un restaurant pour une réunion prochaine à proximité de la gare."
+      },
+      "json_valide": true,
+      "exact": false,
+      "champs": {
+        "categorie": false,
+        "priorite": true,
+        "bloquant": true
+      }
+    }
+  ],
+  "details_lora": [
+    {
+      "tache": "Ajouter la pagination sur la liste des commandes",
+      "attendu": {
+        "categorie": "developpement",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "brut": "{\"categorie\": \"developpement\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "pred": {
+        "categorie": "developpement",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "json_valide": true,
+      "exact": true,
+      "champs": {
+        "categorie": true,
+        "priorite": true,
+        "bloquant": true
+      }
+    },
+    {
+      "tache": "L'application plante au démarrage sur Android 14",
+      "attendu": {
+        "categorie": "bug",
+        "priorite": "haute",
+        "bloquant": true
+      },
+      "brut": "{\"categorie\": \"bug\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "pred": {
+        "categorie": "bug",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "json_valide": true,
+      "exact": false,
+      "champs": {
+        "categorie": true,
+        "priorite": false,
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "Rédiger le compte rendu de la réunion d'hier",
+      "attendu": {
+        "categorie": "redaction",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "brut": "{\"categorie\": \"redaction\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "pred": {
+        "categorie": "redaction",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "json_valide": true,
+      "exact": true,
+      "champs": {
+        "categorie": true,
+        "priorite": true,
+        "bloquant": true
+      }
+    },
+    {
+      "tache": "Comparer les ventes par région sur les douze derniers mois",
+      "attendu": {
+        "categorie": "analyse_donnees",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "brut": "{\"categorie\": \"analyse_donnees\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "pred": {
+        "categorie": "analyse_donnees",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "json_valide": true,
+      "exact": true,
+      "champs": {
+        "categorie": true,
+        "priorite": true,
+        "bloquant": true
+      }
+    },
+    {
+      "tache": "Déclarer les notes de frais du déplacement à Lyon",
+      "attendu": {
+        "categorie": "administratif",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "brut": "{\"categorie\": \"administratif\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "pred": {
+        "categorie": "administratif",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "json_valide": true,
+      "exact": true,
+      "champs": {
+        "categorie": true,
+        "priorite": true,
+        "bloquant": true
+      }
+    },
+    {
+      "tache": "Un client demande un remboursement pour une commande arrivée endommagée",
+      "attendu": {
+        "categorie": "support_client",
+        "priorite": "haute",
+        "bloquant": false
+      },
+      "brut": "{\"categorie\": \"support_client\", \"priorite\": \"moyenne\", \"bloquant\": true}",
+      "pred": {
+        "categorie": "support_client",
+        "priorite": "moyenne",
+        "bloquant": true
+      },
+      "json_valide": true,
+      "exact": false,
+      "champs": {
+        "categorie": true,
+        "priorite": false,
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "Quel est le meilleur restaurant près de la gare ?",
+      "attendu": {
+        "categorie": "autre",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "brut": "{\"categorie\": \"reunion\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "pred": {
+        "categorie": "reunion",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "json_valide": true,
+      "exact": false,
+      "champs": {
+        "categorie": false,
+        "priorite": true,
+        "bloquant": true
+      }
+    }
+  ],
+  "details_fusionne": [
+    {
+      "tache": "Ajouter la pagination sur la liste des commandes",
+      "attendu": {
+        "categorie": "developpement",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "brut": "{\"categorie\": \"developpement\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "pred": {
+        "categorie": "developpement",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "json_valide": true,
+      "exact": true,
+      "champs": {
+        "categorie": true,
+        "priorite": true,
+        "bloquant": true
+      }
+    },
+    {
+      "tache": "L'application plante au démarrage sur Android 14",
+      "attendu": {
+        "categorie": "bug",
+        "priorite": "haute",
+        "bloquant": true
+      },
+      "brut": "{\"categorie\": \"bug\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "pred": {
+        "categorie": "bug",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "json_valide": true,
+      "exact": false,
+      "champs": {
+        "categorie": true,
+        "priorite": false,
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "Rédiger le compte rendu de la réunion d'hier",
+      "attendu": {
+        "categorie": "redaction",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "brut": "{\"categorie\": \"redaction\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "pred": {
+        "categorie": "redaction",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "json_valide": true,
+      "exact": true,
+      "champs": {
+        "categorie": true,
+        "priorite": true,
+        "bloquant": true
+      }
+    },
+    {
+      "tache": "Comparer les ventes par région sur les douze derniers mois",
+      "attendu": {
+        "categorie": "analyse_donnees",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "brut": "{\"categorie\": \"analyse_donnees\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "pred": {
+        "categorie": "analyse_donnees",
+        "priorite": "moyenne",
+        "bloquant": false
+      },
+      "json_valide": true,
+      "exact": true,
+      "champs": {
+        "categorie": true,
+        "priorite": true,
+        "bloquant": true
+      }
+    },
+    {
+      "tache": "Déclarer les notes de frais du déplacement à Lyon",
+      "attendu": {
+        "categorie": "administratif",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "brut": "{\"categorie\": \"administratif\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "pred": {
+        "categorie": "administratif",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "json_valide": true,
+      "exact": true,
+      "champs": {
+        "categorie": true,
+        "priorite": true,
+        "bloquant": true
+      }
+    },
+    {
+      "tache": "Un client demande un remboursement pour une commande arrivée endommagée",
+      "attendu": {
+        "categorie": "support_client",
+        "priorite": "haute",
+        "bloquant": false
+      },
+      "brut": "{\"categorie\": \"support_client\", \"priorite\": \"moyenne\", \"bloquant\": true}",
+      "pred": {
+        "categorie": "support_client",
+        "priorite": "moyenne",
+        "bloquant": true
+      },
+      "json_valide": true,
+      "exact": false,
+      "champs": {
+        "categorie": true,
+        "priorite": false,
+        "bloquant": false
+      }
+    },
+    {
+      "tache": "Quel est le meilleur restaurant près de la gare ?",
+      "attendu": {
+        "categorie": "autre",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "brut": "{\"categorie\": \"reunion\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "pred": {
+        "categorie": "reunion",
+        "priorite": "basse",
+        "bloquant": false
+      },
+      "json_valide": true,
+      "exact": false,
+      "champs": {
+        "categorie": false,
+        "priorite": true,
+        "bloquant": true
+      }
+    }
+  ],
+  "tests_libres": [
+    {
+      "tache": "Corriger le bug d'affichage du panier sur iPhone",
+      "base": "{\n  \"categorie\": \"bug\",\n  \"priorite\": \"haute\",\n  \"bloquant\": true\n}",
+      "fine_tune": "{\"categorie\": \"bug\", \"priorite\": \"moyenne\", \"bloquant\": true}",
+      "json_valide": true
+    },
+    {
+      "tache": "Préparer la présentation pour le comité de direction de mardi",
+      "base": "{\n  \"categorie\": \"redaction\",\n  \"priorite\": \"haute\",\n  \"bloquant\": false,\n  \"description\": \"Préparer la présentation pour le comité de direction de mardi\"\n}",
+      "fine_tune": "{\"categorie\": \"redaction\", \"priorite\": \"moyenne\", \"bloquant\": false}",
+      "json_valide": true
+    },
+    {
+      "tache": "Mettre à jour le certificat SSL qui expire ce soir",
+      "base": "```json\n{\n  \"categorie\": \"administratif\",\n  \"priorite\": \"basse\",\n  \"bloquant\": true\n}\n```",
+      "fine_tune": "{\"categorie\": \"administratif\", \"priorite\": \"moyenne\", \"bloquant\": true}",
+      "json_valide": true
+    },
+    {
+      "tache": "Quel temps fera-t-il demain à Casablanca ?",
+      "base": "{\n  \"categorie\": \"administratif\",\n  \"priorite\": \"basse\",\n  \"bloquant\": false,\n  \"info\": {\n    \"ville\": \"Casablanca\",\n    \"temps_demain\": \"il fait ensoleillé\"\n  }\n}",
+      "fine_tune": "{\"categorie\": \"autre\", \"priorite\": \"basse\", \"bloquant\": false}",
+      "json_valide": true
+    }
+  ],
+  "fichiers_adaptateur_mo": {
+    "README.md": 0.01,
+    "adapter_config.json": 0.0,
+    "adapter_model.safetensors": 73.91,
+    "chat_template.jinja": 0.0,
+    "tokenizer.json": 11.42,
+    "tokenizer_config.json": 0.0,
+    "training_args.bin": 0.01
+  },
+  "fichiers_fusionne_mo": {
+    "chat_template.jinja": 0.0,
+    "config.json": 0.0,
+    "generation_config.json": 0.0,
+    "model.safetensors": 3087.47,
+    "tokenizer.json": 11.42,
+    "tokenizer_config.json": 0.0
+  }
+}

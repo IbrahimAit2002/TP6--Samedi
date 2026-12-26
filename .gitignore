@@ -1,0 +1,20 @@
+# Environnements virtuels Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Checkpoints et poids volumineux générés lors du fine-tuning
+checkpoints/
+sortie/
+adaptateur/
+modele_fusionne/
+*.safetensors
+*.bin
+
+# Fichiers système / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
